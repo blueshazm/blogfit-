@@ -1,6 +1,8 @@
 import { Calendar, Clock, ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 
 interface PostCardProps {
+  id: number;
   image: string;
   category: string;
   title: string;
@@ -10,9 +12,10 @@ interface PostCardProps {
   categoryColor: string;
 }
 
-const PostCard = ({ image, category, title, excerpt, date, readTime, categoryColor }: PostCardProps) => {
+const PostCard = ({ id, image, category, title, excerpt, date, readTime, categoryColor }: PostCardProps) => {
   return (
-    <article className="group comic-border bg-card rounded-lg overflow-hidden cursor-pointer">
+    <Link to={`/post/${id}`}>
+      <article className="group comic-border bg-card rounded-lg overflow-hidden cursor-pointer">
       <div className="aspect-square overflow-hidden relative">
         <img 
           src={image} 
@@ -49,6 +52,7 @@ const PostCard = ({ image, category, title, excerpt, date, readTime, categoryCol
         </div>
       </div>
     </article>
+    </Link>
   );
 };
 
