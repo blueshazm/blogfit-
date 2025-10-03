@@ -1,7 +1,7 @@
 import { useParams, Link } from "react-router-dom";
 import { ArrowLeft, Clock, Calendar, Share2 } from "lucide-react";
 import Header from "@/components/Header";
-import AdBanner from "@/components/AdBanner";
+import AdBannerVertical from "@/components/AdBannerVertical";
 import postNutrition from "@/assets/post-nutrition.jpg";
 
 const Post = () => {
@@ -111,7 +111,7 @@ const Post = () => {
           </div>
 
           {/* Anúncio no Meio do Conteúdo */}
-          <AdBanner />
+          <AdBannerVertical />
 
           {/* Mais Conteúdo */}
           <div className="prose prose-lg max-w-none space-y-6">
