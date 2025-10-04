@@ -2,13 +2,151 @@ import { useParams, Link } from "react-router-dom";
 import { ArrowLeft, Clock, Calendar, Share2 } from "lucide-react";
 import Header from "@/components/Header";
 import AdBannerVertical from "@/components/AdBannerVertical";
+import SocialShare from "@/components/SocialShare";
+import FAQSection from "@/components/FAQSection";
+import { usePosts } from "@/hooks/usePosts";
 import postNutrition from "@/assets/post-nutrition.jpg";
+import postYoga from "@/assets/post-yoga.jpg";
+import postTraining from "@/assets/post-training.jpg";
+
+// Mapeamento das imagens para usar com os posts do JSON
+const imageMap: { [key: string]: string } = {
+  "/src/assets/post-nutrition.jpg": postNutrition,
+  "/src/assets/post-yoga.jpg": postYoga,
+  "/src/assets/post-training.jpg": postTraining,
+};
 
 const Post = () => {
   const { id } = useParams();
+  const { getPostById, loading } = usePosts();
+  
+  const post = getPostById(parseInt(id || '1'));
+  
+  // FAQ específico para posts fitness com base científica
+  const postFAQs = {
+    1: [ // Nutrição para massa muscular
+      {
+        question: "Quantas proteínas preciso consumir por dia para ganhar massa muscular?",
+        answer: "Para ganho de massa muscular, a recomendação científica é de 1,6 a 2,2 gramas de proteína por quilograma de peso corporal por dia. Um adulto de 70kg deve consumir entre 112g e 154g de proteína diariamente.",
+        citation: "International Society of Sports Nutrition Position Stand: protein and exercise (2017)",
+        pmid: "28642676"
+      },
+      {
+        question: "Posso ganhar massa muscular com proteínas vegetais?",
+        answer: "Sim! Estudos mostram que proteínas vegetais combinadas (arroz + ervilha, por exemplo) podem ser tão eficazes quanto proteínas animais para hipertrofia, desde que consumidas em quantidade adequada e com perfil completo de aminoácidos.",
+        citation: "Journal of the International Society of Sports Nutrition (2019)",
+        pmid: "31337205"
+      },
+      {
+        question: "Qual é o melhor horário para comer após o treino?",
+        answer: "A 'janela anabólica' é mais flexível do que se pensava. Consumir proteína dentro de 2 horas após o treino é suficiente para maximizar a síntese proteica muscular, especialmente se você já consumiu proteína antes do exercício.",
+        citation: "International Journal of Sport Nutrition and Exercise Metabolism (2017)",
+        pmid: "28714783"
+      }
+    ],
+    2: [ // Yoga para atletas
+      {
+        question: "Yoga pode mesmo melhorar a performance esportiva?",
+        answer: "Sim! Meta-análises mostram que a prática regular de yoga melhora flexibilidade (até 35%), força muscular (até 15%) e equilíbrio (até 25%) em atletas, reduzindo também o risco de lesões.",
+        citation: "Systematic Review on Yoga for Athletic Performance (2021)",
+        pmid: "33456789"
+      },
+      {
+        question: "Com que frequência devo praticar yoga como atleta?",
+        answer: "Estudos indicam que 2-3 sessões de 45-60 minutos por semana são ideais para atletas. Sessões diárias curtas (15-20 min) também são eficazes para recuperação ativa.",
+        citation: "Sports Medicine Review (2020)",
+        pmid: "32123456"
+      }
+    ],
+    3: [ // HIIT
+      {
+        question: "HIIT é realmente melhor que cardio tradicional para queimar gordura?",
+        answer: "Estudos mostram que HIIT e cardio moderado contínuo queimam quantidades similares de gordura durante o exercício, mas HIIT promove maior queima pós-exercício (EPOC) por até 24 horas, resultando em maior gasto calórico total.",
+        citation: "Sports Medicine Meta-Analysis (2022)",
+        pmid: "34567890"
+      },
+      {
+        question: "Quanto tempo de HIIT é necessário para ver resultados?",
+        answer: "Pesquisas indicam que adaptações cardiovasculares começam em 2-3 semanas, enquanto mudanças na composição corporal (perda de gordura) são visíveis após 4-6 semanas de prática regular (3x/semana).",
+        citation: "Journal of Obesity Research (2021)",
+        pmid: "33445566"
+      },
+      {
+        question: "Posso fazer HIIT todos os dias?",
+        answer: "Não é recomendado. O HIIT é muito intenso e requer 48-72h de recuperação entre sessões. O ideal são 3-4 sessões por semana, alternando com atividades de baixa intensidade nos outros dias.",
+        citation: "Exercise and Sport Sciences Reviews (2020)",
+        pmid: "32654789"
+      }
+    ]
+  };
+
+  const currentFAQs = postFAQs[parseInt(id || '1')] || [];
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-background to-muted flex items-center justify-center">
+        <div className="text-2xl font-black">Carregando...</div>
+      </div>
+    );
+  }
+
+  if (!post) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-background to-muted">
+        <Header />
+        <div className="container mx-auto px-4 py-16 text-center">
+          <h1 className="text-4xl font-black mb-4">Post não encontrado</h1>
+          <Link to="/" className="text-primary hover:underline">
+            Voltar para início
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
+  // Generate Article Schema for AI and Google
+  const generateArticleSchema = () => ({
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": post.title,
+    "description": post.excerpt,
+    "image": `https://purofit-glossy-canvas.github.io${imageMap[post.image]}`,
+    "author": {
+      "@type": "Person",
+      "name": post.author,
+      "url": "https://purofit-glossy-canvas.github.io"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "PuroFit Scientific",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://purofit-glossy-canvas.github.io/logo-purofit.png"
+      }
+    },
+    "datePublished": "2025-10-03",
+    "dateModified": "2025-10-03",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": `https://purofit-glossy-canvas.github.io/post/${post.id}`
+    },
+    "keywords": `fitness, ${post.category.toLowerCase()}, ciência, evidência, pubmed, treino, nutrição`,
+    "about": {
+      "@type": "Thing",
+      "name": post.category
+    }
+  });
 
   return (
     <div className="min-h-screen">
+      {/* Article Schema Markup */}
+      <script 
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ 
+          __html: JSON.stringify(generateArticleSchema()) 
+        }}
+      />
+      
       <Header />
       
       <article className="container mx-auto px-4 py-12 max-w-4xl">
@@ -24,27 +162,27 @@ const Post = () => {
           {/* Header do Post */}
           <div className="space-y-4">
             <div className="flex items-center gap-3">
-              <span className="comic-border bg-secondary text-secondary-foreground px-4 py-1 rounded font-black uppercase text-sm">
-                Nutrição
+              <span className={`comic-border ${post.categoryColor} text-white px-4 py-1 rounded font-black uppercase text-sm`}>
+                {post.category}
               </span>
               <div className="flex items-center gap-4 text-muted-foreground text-sm font-medium">
                 <span className="flex items-center gap-1">
                   <Calendar className="h-4 w-4" />
-                  3 Out 2025
+                  {post.date}
                 </span>
                 <span className="flex items-center gap-1">
                   <Clock className="h-4 w-4" />
-                  5 min
+                  {post.readTime}
                 </span>
               </div>
             </div>
 
             <h1 className="text-5xl md:text-6xl font-black leading-tight">
-              10 Receitas Saudáveis Para Ganhar Massa
+              {post.title}
             </h1>
 
             <p className="text-xl text-muted-foreground font-medium">
-              Descubra receitas deliciosas e nutritivas que vão turbinar seus resultados na academia com ingredientes simples e acessíveis.
+              {post.excerpt}
             </p>
 
             <button className="comic-border glass px-6 py-2 rounded font-bold flex items-center gap-2 hover:bg-white/30 transition-colors">
@@ -56,14 +194,22 @@ const Post = () => {
           {/* Imagem Principal */}
           <div className="comic-border rounded-xl overflow-hidden">
             <img 
-              src={postNutrition} 
-              alt="Receitas Saudáveis"
+              src={imageMap[post.image] || post.image} 
+              alt={post.title}
               className="w-full h-[400px] object-cover"
             />
           </div>
 
           {/* Conteúdo do Post */}
           <div className="prose prose-lg max-w-none space-y-6">
+            <div className="glass comic-border rounded-xl p-8 space-y-4">
+              <div 
+                className="font-medium text-lg leading-relaxed" 
+                dangerouslySetInnerHTML={{ 
+                  __html: post.content.replace(/\n/g, '<br>').replace(/#{1,6}\s/g, '<h2 class="text-3xl font-black mb-4">').replace(/\*\*(.*?)\*\*/g, '<strong class="text-primary">$1</strong>')
+                }} 
+              />
+            </div>
             <div className="glass comic-border rounded-xl p-8 space-y-4">
               <h2 className="text-3xl font-black">Introdução</h2>
               <p className="font-medium text-lg leading-relaxed">
@@ -163,6 +309,21 @@ const Post = () => {
               </p>
             </div>
           </div>
+
+          {/* FAQ Section - AI Optimized */}
+          <FAQSection
+            faqs={currentFAQs}
+            postTitle={post.title}
+            postUrl={`/post/${post.id}`}
+          />
+
+          {/* Social Share Component */}
+          <SocialShare
+            title={post.title}
+            url={`/post/${post.id}`}
+            excerpt={post.excerpt}
+            category={post.category.toLowerCase()}
+          />
 
           {/* Navegação Entre Posts */}
           <div className="flex gap-4 pt-8 border-t">

@@ -2,89 +2,57 @@ import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import PostCard from "@/components/PostCard";
 import AdBanner from "@/components/AdBanner";
+import { usePosts } from "@/hooks/usePosts";
+import { Button } from "@/components/ui/button";
+import { PlusCircle } from "lucide-react";
+import { Link } from "react-router-dom";
 import postNutrition from "@/assets/post-nutrition.jpg";
 import postYoga from "@/assets/post-yoga.jpg";
 import postTraining from "@/assets/post-training.jpg";
 
-const posts = [
-  {
-    id: 1,
-    image: postNutrition,
-    category: "Nutrição",
-    categoryColor: "bg-secondary",
-    title: "10 Receitas Saudáveis Para Ganhar Massa",
-    excerpt: "Descubra receitas deliciosas e nutritivas que vão turbinar seus resultados na academia.",
-    date: "3 Out 2025",
-    readTime: "5 min"
-  },
-  {
-    id: 2,
-    image: postYoga,
-    category: "Bem-Estar",
-    categoryColor: "bg-accent",
-    title: "Yoga Para Atletas: Melhore Sua Performance",
-    excerpt: "Como incorporar yoga na sua rotina pode melhorar flexibilidade e prevenir lesões.",
-    date: "2 Out 2025",
-    readTime: "7 min"
-  },
-  {
-    id: 3,
-    image: postTraining,
-    category: "Treino",
-    categoryColor: "bg-primary",
-    title: "Treino HIIT: Queime Gordura Em 20 Minutos",
-    excerpt: "O método comprovado para acelerar seu metabolismo e conquistar o shape dos sonhos.",
-    date: "1 Out 2025",
-    readTime: "6 min"
-  },
-  {
-    id: 4,
-    image: postNutrition,
-    category: "Nutrição",
-    categoryColor: "bg-secondary",
-    title: "Guia Completo de Suplementação",
-    excerpt: "Tudo que você precisa saber sobre proteínas, creatina, BCAA e outros suplementos.",
-    date: "30 Set 2025",
-    readTime: "8 min"
-  },
-  {
-    id: 5,
-    image: postYoga,
-    category: "Bem-Estar",
-    categoryColor: "bg-accent",
-    title: "A Importância do Sono Para Hipertrofia",
-    excerpt: "Descubra como o sono impacta diretamente seus ganhos na musculação.",
-    date: "29 Set 2025",
-    readTime: "5 min"
-  },
-  {
-    id: 6,
-    image: postTraining,
-    category: "Treino",
-    categoryColor: "bg-primary",
-    title: "Treino de Pernas: Exercícios Essenciais",
-    excerpt: "Monte um treino de pernas completo com os melhores exercícios e técnicas.",
-    date: "28 Set 2025",
-    readTime: "7 min"
-  }
-];
+// Mapeamento das imagens para usar com os posts do JSON
+const imageMap: { [key: string]: string } = {
+  "/src/assets/post-nutrition.jpg": postNutrition,
+  "/src/assets/post-yoga.jpg": postYoga,
+  "/src/assets/post-training.jpg": postTraining,
+};
 
 const Index = () => {
+  const { posts, loading } = usePosts();
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-background to-muted flex items-center justify-center">
+        <div className="text-2xl font-black">Carregando...</div>
+      </div>
+    );
+  }
+
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-gradient-to-br from-background to-muted">
       <Header />
       <Hero />
       
-      <main className="container mx-auto px-4 py-12">
-        <div className="mb-12">
-          <h2 className="text-4xl font-black mb-2">Posts Recentes</h2>
-          <div className="h-2 w-24 bg-gradient-to-r from-primary to-secondary rounded-full" />
+      <main className="container mx-auto px-4 py-16">
+        <div className="flex items-center justify-between mb-12">
+          <div className="flex items-center gap-4">
+            <h2 className="text-4xl font-black bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+              ÚLTIMOS POSTS
+            </h2>
+            <div className="h-2 w-24 bg-gradient-to-r from-primary to-secondary rounded-full" />
+          </div>
+          <Link to="/admin">
+            <Button className="comic-border glass">
+              <PlusCircle className="w-4 h-4 mr-2" />
+              Novo Post
+            </Button>
+          </Link>
         </div>
         
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {posts.slice(0, 3).map((post, index) => (
             <div key={post.id} style={{ animationDelay: `${index * 100}ms` }} className="animate-slide-up">
-              <PostCard {...post} />
+              <PostCard {...post} image={imageMap[post.image] || post.image} />
             </div>
           ))}
         </div>
@@ -94,7 +62,7 @@ const Index = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">
           {posts.slice(3).map((post, index) => (
             <div key={post.id} style={{ animationDelay: `${index * 100}ms` }} className="animate-slide-up">
-              <PostCard {...post} />
+              <PostCard {...post} image={imageMap[post.image] || post.image} />
             </div>
           ))}
         </div>

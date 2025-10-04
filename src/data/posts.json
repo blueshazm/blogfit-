@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "image": "/src/assets/post-nutrition.jpg",
+    "category": "Nutrição",
+    "categoryColor": "bg-secondary",
+    "title": "10 Receitas Saudáveis Para Ganhar Massa",
+    "excerpt": "Descubra receitas deliciosas e nutritivas que vão turbinar seus resultados na academia.",
+    "content": "# 10 Receitas Saudáveis Para Ganhar Massa\n\nVocê está procurando maneiras deliciosas e nutritivas de turbinar seus resultados na academia? Então você veio ao lugar certo! \n\n## Por que a alimentação é importante?\n\nA alimentação representa cerca de 70% dos seus resultados. Não adianta treinar pesado se você não está fornecendo os nutrientes necessários para o seu corpo se recuperar e construir massa muscular.\n\n## Receita 1: Smoothie Proteico de Banana\n\n**Ingredientes:**\n- 1 banana madura\n- 1 scoop de whey protein\n- 200ml de leite\n- 1 colher de aveia\n- 1 colher de pasta de amendoim\n\n**Modo de preparo:**\nBata tudo no liquidificador e tome após o treino!\n\n## Receita 2: Omelete de Claras com Aveia\n\n**Ingredientes:**\n- 4 claras de ovo\n- 2 ovos inteiros\n- 2 colheres de aveia\n- Temperos a gosto\n\nEssa é uma excelente opção para o café da manhã, rica em proteínas e carboidratos complexos.",
+    "date": "3 Out 2025",
+    "readTime": "5 min",
+    "author": "Equipe PuroFit"
+  },
+  {
+    "id": 2,
+    "image": "/src/assets/post-yoga.jpg",
+    "category": "Bem-Estar",
+    "categoryColor": "bg-accent",
+    "title": "Yoga Para Atletas: Melhore Sua Performance",
+    "excerpt": "Como incorporar yoga na sua rotina pode melhorar flexibilidade e prevenir lesões.",
+    "content": "# Yoga Para Atletas: Melhore Sua Performance\n\nMuitos atletas ainda veem o yoga com preconceito, achando que é 'coisa de mulher' ou que não vai ajudar em nada. Mas a verdade é que o yoga pode ser um grande diferencial na sua performance!\n\n## Benefícios do Yoga para Atletas\n\n### 1. Melhora da Flexibilidade\nA flexibilidade é fundamental para prevenir lesões e melhorar a amplitude de movimento.\n\n### 2. Fortalecimento do Core\nMuitas posturas do yoga trabalham intensamente a musculatura do core.\n\n### 3. Redução do Estresse\nO yoga ajuda a reduzir os níveis de cortisol, o hormônio do estresse.\n\n## Posturas Essenciais\n\n**Postura do Guerreiro I**\nExcelente para fortalecer pernas e glúteos.\n\n**Prancha**\nTrabalha todo o core de forma intensa.\n\n**Postura da Cobra**\nAjuda a melhorar a postura e fortalecer as costas.",
+    "date": "2 Out 2025",
+    "readTime": "7 min",
+    "author": "Equipe PuroFit"
+  },
+  {
+    "id": 3,
+    "image": "/src/assets/post-training.jpg",
+    "category": "Treino",
+    "categoryColor": "bg-primary",
+    "title": "Treino HIIT: Queime Gordura Em 20 Minutos",
+    "excerpt": "O método comprovado para acelerar seu metabolismo e conquistar o shape dos sonhos.",
+    "content": "# Treino HIIT: Queime Gordura Em 20 Minutos\n\nO HIIT (High Intensity Interval Training) é uma das formas mais eficientes de queimar gordura e melhorar o condicionamento físico.\n\n## O que é HIIT?\n\nHIIT é um método de treinamento que alterna períodos de alta intensidade com períodos de recuperação ativa ou descanso completo.\n\n## Benefícios do HIIT\n\n- **Queima de gordura acelerada**: O efeito EPOC faz você continuar queimando calorias após o treino\n- **Economia de tempo**: Treinos de 15-20 minutos podem ser mais eficientes que 1 hora de cardio\n- **Melhora cardiovascular**: Desenvolve tanto o sistema aeróbico quanto anaeróbico\n- **Preservação muscular**: Diferente do cardio longo, o HIIT preserva massa muscular\n\n## Treino HIIT para Iniciantes\n\n**Aquecimento (5 minutos)**\n- Polichinelos: 30 segundos\n- Descanso: 30 segundos\n- Repeat 5x\n\n**Parte Principal (12 minutos)**\n- Burpees: 30 segundos\n- Descanso: 30 segundos\n- Mountain Climbers: 30 segundos\n- Descanso: 30 segundos\n- Agachamentos: 30 segundos\n- Descanso: 30 segundos\n- Flexões: 30 segundos\n- Descanso: 30 segundos\n\nRepita o circuito 3 vezes.",
+    "date": "1 Out 2025",
+    "readTime": "6 min",
+    "author": "Equipe PuroFit"
+  }
+]

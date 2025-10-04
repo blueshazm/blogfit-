@@ -1,0 +1,59 @@
+{
+  "documentationConfig": {
+    "autoGenerate": true,
+    "watchMode": false,
+    "outputDirectory": "./docs",
+    "includePrivateFunctions": false,
+    "generateExamples": true,
+    "templateStyle": "detailed",
+    "excludePatterns": [
+      "**/*.test.ts",
+      "**/*.test.tsx",
+      "**/*.spec.ts",
+      "**/*.spec.tsx",
+      "**/node_modules/**"
+    ],
+    "includePatterns": [
+      "src/components/**/*.tsx",
+      "src/components/**/*.ts",
+      "src/hooks/**/*.ts",
+      "src/hooks/**/*.tsx",
+      "src/pages/**/*.tsx",
+      "src/pages/**/*.ts",
+      "src/utils/**/*.ts"
+    ],
+    "customTemplates": {
+      "component": {
+        "sections": ["resumo", "lógica", "props", "variáveis", "dependências", "exemplo", "observações"],
+        "includeTypeScript": true,
+        "includeTailwindClasses": true
+      },
+      "hook": {
+        "sections": ["resumo", "lógica", "parâmetros", "retorno", "exemplo", "observações"],
+        "includeTypeScript": true
+      },
+      "utility": {
+        "sections": ["resumo", "lógica", "parâmetros", "retorno", "exemplo"],
+        "includeTypeScript": true
+      }
+    },
+    "metadata": {
+      "projectName": "PURO FIT",
+      "projectDescription": "Sistema de blog para fitness e bem-estar",
+      "version": "1.0.0",
+      "author": "Equipe PURO FIT",
+      "license": "MIT"
+    },
+    "integrations": {
+      "vscode": {
+        "enableExtension": true,
+        "autoGenerateOnSave": false,
+        "showNotifications": true
+      },
+      "git": {
+        "commitDocChanges": false,
+        "includeInPR": true
+      }
+    }
+  }
+}

@@ -1,7 +1,26 @@
-User-agent: Googlebot
+User-agent: *
 Allow: /
 
-User-agent: Bingbot
+# Sitemap
+Sitemap: https://purofit-glossy-canvas.github.io/sitemap.xml
+
+# Crawl-delay for better server performance
+Crawl-delay: 1
+
+# Block unnecessary paths
+Disallow: /admin
+Disallow: /private
+Disallow: /*.json$
+Disallow: /api/
+
+# Allow social media crawlers
+User-agent: facebookexternalhit/*
+Allow: /
+
+User-agent: Twitterbot
+Allow: /
+
+User-agent: LinkedInBot
 Allow: /
 
 User-agent: Twitterbot
