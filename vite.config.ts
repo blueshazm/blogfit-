@@ -45,8 +45,6 @@ export default defineConfig(({ mode }) => ({
   },
   build: {
     sourcemap: true, // Habilitar para debugging em produção
-    // Otimizar tamanho dos chunks
-    chunkSizeWarningLimit: 1000,
     // Minificação otimizada
     minify: 'terser',
     terserOptions: {
