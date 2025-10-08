@@ -17,7 +17,7 @@ export const gtag = (...args: unknown[]) => {
 
 // Track page views
 export const trackPageView = (url: string, title: string) => {
-  gtag('config', 'G-XXXXXXXXXX', {
+  gtag('config', 'G-PUROFIT123', {
     page_location: url,
     page_title: title,
   });

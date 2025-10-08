@@ -4,7 +4,9 @@ import Header from "@/components/Header";
 import AdBannerVertical from "@/components/AdBannerVertical";
 import SocialShare from "@/components/SocialShare";
 import FAQSection from "@/components/FAQSection";
+import SEOHead from "@/components/SEOHead";
 import { usePosts } from "@/hooks/usePosts";
+import { generateArticleSchema, generateFAQSchema } from "@/utils/seoSchemas";
 import postNutrition from "@/assets/post-nutrition.jpg";
 import postYoga from "@/assets/post-yoga.jpg";
 import postTraining from "@/assets/post-training.jpg";
@@ -105,46 +107,37 @@ const Post = () => {
   }
 
   // Generate Article Schema for AI and Google
-  const generateArticleSchema = () => ({
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    "headline": post.title,
-    "description": post.excerpt,
-    "image": `https://purofit-glossy-canvas.github.io${imageMap[post.image]}`,
-    "author": {
-      "@type": "Person",
-      "name": post.author,
-      "url": "https://purofit-glossy-canvas.github.io"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "PuroFit Scientific",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://purofit-glossy-canvas.github.io/logo-purofit.png"
-      }
-    },
-    "datePublished": "2025-10-03",
-    "dateModified": "2025-10-03",
-    "mainEntityOfPage": {
-      "@type": "WebPage",
-      "@id": `https://purofit-glossy-canvas.github.io/post/${post.id}`
-    },
-    "keywords": `fitness, ${post.category.toLowerCase()}, ciência, evidência, pubmed, treino, nutrição`,
-    "about": {
-      "@type": "Thing",
-      "name": post.category
-    }
+  const articleSchema = generateArticleSchema({
+    title: post.title,
+    description: post.excerpt,
+    url: `/post/${post.id}`,
+    image: `https://purofit-glossy-canvas.github.io${imageMap[post.image]}`,
+    publishedTime: "2025-10-03T00:00:00Z",
+    modifiedTime: "2025-10-03T00:00:00Z",
+    author: post.author || "PuroFit Scientific Team",
+    category: post.category,
+    readTime: post.readTime
   });
+
+  // FAQ Schema para melhor indexação
+  const faqSchema = generateFAQSchema(currentFAQs);
 
   return (
     <div className="min-h-screen">
-      {/* Article Schema Markup */}
-      <script 
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ 
-          __html: JSON.stringify(generateArticleSchema()) 
-        }}
+      {/* SEO Head Component - Meta tags dinâmicas e Schema.org */}
+      <SEOHead
+        title={post.title}
+        description={post.excerpt}
+        url={`/post/${post.id}`}
+        image={`https://purofit-glossy-canvas.github.io${imageMap[post.image]}`}
+        type="article"
+        publishedTime="2025-10-03T00:00:00Z"
+        modifiedTime="2025-10-03T00:00:00Z"
+        author={post.author || "PuroFit Scientific Team"}
+        category={post.category}
+        tags={[post.category, 'fitness científico', 'evidência', 'PubMed', 'nutrição', 'treino']}
+        readTime={post.readTime}
+        schema={[articleSchema, faqSchema]}
       />
       
       <Header />

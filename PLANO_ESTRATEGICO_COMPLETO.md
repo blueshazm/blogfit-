@@ -265,7 +265,256 @@ const SearchResults = () => {
 
 ---
 
-## 💰 4. ESTRATÉGIA DE MONETIZAÇÃO
+## � 4. SISTEMA DE COMPARTILHAMENTO SOCIAL
+
+### Implementação de Social Sharing (Prioridade ALTA)
+
+**Objetivo:** Aumentar o alcance orgânico através de compartilhamento em redes sociais com foco em WhatsApp, Instagram Stories, Facebook e Telegram.
+
+#### ✅ Biblioteca Recomendada: `shareon`
+**Por que escolher:**
+- Open Source e leve (< 3KB)
+- Sem tracking ou cookies
+- Funciona offline e no GitHub Pages
+- Suporta todas as principais redes sociais
+- Design customizável
+
+**Implementação Técnica:**
+```html
+<!-- No <head> do HTML -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shareon@1/dist/shareon.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/shareon@1/dist/shareon.min.js"></script>
+
+<!-- No final de cada post -->
+<div class="shareon">
+  <button class="whatsapp"></button>
+  <button class="facebook"></button>
+  <button class="twitter"></button>
+  <button class="telegram"></button>
+  <button class="copy"></button>
+</div>
+```
+
+#### 📱 Otimização para Instagram Stories
+**Meta Tags Open Graph Essenciais:**
+```html
+<!-- Open Graph (Facebook/Instagram) -->
+<meta property="og:title" content="{post.title} | PuroFit Scientific">
+<meta property="og:description" content="{post.excerpt} | Fitness baseado em evidência científica">
+<meta property="og:image" content="https://purofit-scientific.com/images/{post-id}-share.jpg">
+<meta property="og:url" content="https://purofit-scientific.com/post/{post.slug}">
+<meta property="og:type" content="article">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{post.title}">
+<meta name="twitter:description" content="{post.excerpt}">
+<meta name="twitter:image" content="https://purofit-scientific.com/images/{post-id}-share.jpg">
+```
+
+**Especificações de Imagem para Compartilhamento:**
+- Dimensões: 1200x630px
+- Formato: JPG ou PNG
+- Texto legível mesmo em tamanho pequeno
+- Branding PuroFit Scientific
+- Elementos visuais relacionados ao fitness
+
+#### 🎯 Estratégia de UX/UI
+**Posicionamento dos Botões:**
+1. **Final de cada post**: Barra horizontal com todos os botões
+2. **Sidebar flutuante** (desktop): Botões verticais fixos
+3. **Mobile sticky**: Barra fixa no rodapé em dispositivos móveis
+
+**Call-to-Actions Sugeridos:**
+- "Compartilhe este conhecimento científico! 💪"
+- "Gostou? Seus amigos também vão curtir!"
+- "Divulgue ciência fitness de qualidade!"
+
+#### 📊 Métricas de Social Sharing
+**KPIs a Monitorar:**
+- Shares por post (meta: 50+ por artigo)
+- Click-through rate de social media (meta: 3%+)
+- Engagement rate nos shares (comentários, likes)
+- Tráfego de referência social (meta: 25% do tráfego total)
+
+**Ferramentas de Monitoramento:**
+- Google Analytics 4 (social media tracking)
+- Facebook Sharing Debugger
+- Buffer ou Hootsuite Analytics
+- Hotjar para heatmaps de botões
+
+---
+
+## 🤖 5. OTIMIZAÇÃO PARA BUSCA POR IA (AI SEARCH OPTIMIZATION)
+
+### Estratégia SAIO - Search + AI Optimization
+
+**Contexto:** Com o crescimento de ChatGPT, Gemini, Perplexity e outros assistentes IA, é crucial otimizar o conteúdo para ser **citado e resumido** por essas ferramentas.
+
+#### 🎯 Como as IAs "Leem" Conteúdo
+**Fatores de Ranqueamento para IA:**
+1. **Estrutura clara** com perguntas e respostas diretas
+2. **Autoridade científica** com citações verificáveis
+3. **Informações atualizadas** com datas específicas
+4. **Linguagem natural** que responde perguntas comuns
+5. **Schema.org markup** para contexto semântico
+
+#### ✅ Template "IA-Friendly" para Posts
+**Estrutura Obrigatória:**
+```markdown
+# [Pergunta Clara como Título]
+
+**Resposta Rápida:** [Resposta direta em 1-2 frases]
+
+## O que diz a ciência?
+- **Estudo 1 (2024):** [Achado específico] (PMID: 12345678)
+- **Meta-análise (2023):** [Conclusão] (DOI: 10.1234/journal.2023.123)
+- **Consenso científico:** [Posição oficial de órgãos como ACSM/ISSN]
+
+## Aplicação prática
+1. [Passo específico e mensurável]
+2. [Passo específico e mensurável]
+3. [Passo específico e mensurável]
+
+## Perguntas frequentes
+### [Pergunta comum relacionada]?
+[Resposta baseada em evidência + fonte]
+
+### [Outra pergunta comum]?
+[Resposta baseada em evidência + fonte]
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "QAPage",
+  "mainEntity": {
+    "@type": "Question",
+    "name": "[Título do post]",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "[Resposta rápida expandida]"
+    }
+  }
+}
+</script>
+```
+
+#### 🔬 Implementação de Citações Científicas
+**Formato Padrão:**
+```html
+<!-- Para estudos do PubMed -->
+Segundo <a href="https://pubmed.ncbi.nlm.nih.gov/12345678" target="_blank" rel="noopener">meta-análise publicada no Journal of Sports Medicine (PMID: 12345678)</a>, o treino de força 3x/semana reduz o risco de sarcopenia em 47%.
+
+<!-- Para DOIs -->
+Pesquisa recente <a href="https://doi.org/10.1234/journal.2024.123" target="_blank" rel="noopener">(DOI: 10.1234/journal.2024.123)</a> demonstrou que...
+```
+
+#### 📋 Schema.org para IAs
+**Tipos de Schema Essenciais:**
+1. **QAPage**: Para posts em formato pergunta-resposta
+2. **HowTo**: Para guias passo-a-passo
+3. **Article**: Para todos os posts
+4. **FAQPage**: Para seções de FAQ
+5. **Person**: Para estabelecer autoridade do autor
+
+**Exemplo QAPage Schema:**
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "QAPage",
+  "mainEntity": {
+    "@type": "Question",
+    "name": "Creatina realmente funciona para hipertrofia?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Sim, creatina monoidratada aumenta força e massa muscular. Meta-análise de 2024 (PMID: 38123456) mostrou ganhos de 5-8% em força e 1-2kg de massa magra em 8 semanas.",
+      "author": {
+        "@type": "Person",
+        "name": "PuroFit Scientific Team"
+      }
+    }
+  }
+}
+```
+
+#### 🔍 Monitoramento em IAs
+**Rotina Semanal de Verificação:**
+1. **Perplexity.ai**: Pesquisar tópicos do seu nicho
+2. **You.com**: Verificar se aparece nas fontes
+3. **ChatGPT**: Fazer perguntas sobre seus temas
+4. **Gemini**: Testar queries relacionadas
+5. **Claude**: Verificar citações em respostas
+
+**Exemplo de Query para Teste:**
+> "Qual a dosagem ideal de creatina para hipertrofia segundo estudos recentes?"
+
+**Meta:** Aparecer como fonte citada em pelo menos 2 IAs diferentes até o final do primeiro trimestre.
+
+---
+
+## ⚙️ 6. FERRAMENTAS GITHUB E AUTOMAÇÃO
+
+### GitHub Actions para SEO Automático
+
+**Objetivo:** Automatizar auditoria SEO, verificação de links quebrados e validação HTML a cada commit.
+
+#### 🔧 Workflow Básico (.github/workflows/seo-audit.yml)
+```yaml
+name: SEO Audit
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  seo-audit:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Check broken links
+      uses: lycheeverse/lychee-action@v1
+      with:
+        args: --verbose --no-progress './**/*.md' './**/*.html'
+    
+    - name: HTML5 Validator
+      uses: Cyb3r-Jak3/html5validator-action@v7
+      with:
+        root: ./
+    
+    - name: SEO Check
+      uses: seo-auditor/seo-auditor-action@v1
+      with:
+        url: https://purofit-scientific.github.io
+```
+
+#### 📊 Ferramentas Open Source Recomendadas
+
+**1. Blog Generator com IA**
+- Repository: `blog-generator`
+- Uso: Criar rascunhos iniciais otimizados para SEO
+- Integração: Via GitHub Actions para posts automáticos
+
+**2. SEO Tools API**
+- Repository: `seo-tools-api`
+- Funcionalidades: Análise de keywords, backlinks, performance
+- Uso: Auditoria automática semanal
+
+**3. Schema Generator**
+- Repository: `schema-generator`
+- Uso: Gerar automaticamente JSON-LD para posts
+- Integração: Plugin para editor de conteúdo
+
+#### 🚀 Implementação Gradual
+**Semana 1:** Setup básico do GitHub Actions
+**Semana 2:** Integração com ferramentas de SEO
+**Semana 3:** Automação de relatórios
+**Semana 4:** Dashboard de métricas automatizado
+
+---
+
+## �💰 7. ESTRATÉGIA DE MONETIZAÇÃO
 
 ### Modelos de Receita Implementáveis
 
@@ -342,6 +591,9 @@ const FitnessAffiliate = ({
 - Shares sociais: Meta 50+ por post
 - Newsletter signup rate: Meta 5%
 - Return visitor rate: Meta 35%
+- **NOVO:** Social sharing click-through rate: Meta 3%+
+- **NOVO:** Citações em IAs (Perplexity, ChatGPT): Meta 2+ por mês
+- **NOVO:** Tráfego de referência social: Meta 25% do total
 
 **KPIs de Conversão:**
 - CTR em anúncios: Meta 2%+
@@ -400,12 +652,15 @@ const FitnessAffiliate = ({
 
 ## 📅 CRONOGRAMA DE IMPLEMENTAÇÃO - 12 MESES
 
-### FASE 1: FUNDAÇÃO CIENTÍFICA (Meses 1-3)
+### FASE 1: FUNDAÇÃO CIENTÍFICA + SOCIAL (Meses 1-3)
 **Prioridade ALTA**
 
 **Mês 1 - Janeiro 2024:**
 - [x] Implementar SEO técnico completo (meta tags, sitemap, Schema.org)
 - [x] Configurar Google Analytics 4 e Search Console
+- [ ] **NOVO:** Implementar sistema de compartilhamento social (shareon)
+- [ ] **NOVO:** Configurar meta tags Open Graph para Instagram Stories
+- [ ] **NOVO:** Setup GitHub Actions para auditoria SEO automática
 - [x] **Posts Científicos Fundamentais:**
   - [x] "Hipertrofia Muscular: O que a Ciência Realmente Diz"
   - [x] "Periodização do Treino: Evidências vs. Tradição"
@@ -417,6 +672,9 @@ const FitnessAffiliate = ({
 **Mês 2 - Fevereiro 2024:**
 - [x] Otimizar performance (95+ PageSpeed Score)
 - [x] Implementar sistema de citações científicas
+- [ ] **NOVO:** Implementar AI Search Optimization (SAIO)
+- [ ] **NOVO:** Criar template IA-friendly para posts
+- [ ] **NOVO:** Adicionar Schema.org QAPage em todos os posts
 - [x] **Posts Técnicos Avançados:**
   - [x] "Volume de Treino: Meta-análises e Recomendações"
   - [x] "Descanso Between Sets: O que os Estudos Mostram"
@@ -593,19 +851,25 @@ const FitnessAffiliate = ({
 
 ## ✅ CHECKLIST DE AÇÕES IMEDIATAS (PRÓXIMOS 30 DIAS)
 
-### Semana 1: Setup Técnico
+### Semana 1: Setup Técnico + Social
 - [ ] Implementar Google Analytics 4
 - [ ] Configurar Google Search Console
 - [ ] Adicionar meta tags dinâmicas
 - [ ] Criar sitemap.xml automático
 - [ ] Setup inicial de backup automático
+- [ ] **NOVO:** Instalar biblioteca shareon para social sharing
+- [ ] **NOVO:** Configurar meta tags Open Graph para Instagram
+- [ ] **NOVO:** Setup GitHub Actions básico
 
-### Semana 2: Conteúdo Base
-- [ ] Escrever 3 posts fundamentais sobre hospedagem
+### Semana 2: Conteúdo Base + IA Optimization
+- [ ] Escrever 3 posts fundamentais no formato IA-friendly
 - [ ] Criar página "Sobre" com autoridade pessoal
-- [ ] Desenvolver linha editorial
+- [ ] Desenvolver linha editorial com foco em Q&A
 - [ ] Pesquisar keywords principais do nicho
-- [ ] Criar templates de posts
+- [ ] Criar templates de posts otimizados para IA
+- [ ] **NOVO:** Implementar Schema.org QAPage em posts
+- [ ] **NOVO:** Adicionar citações científicas com PMID/DOI
+- [ ] **NOVO:** Testar indexação em Perplexity e ChatGPT
 
 ### Semana 3: Marketing Setup
 - [ ] Criar perfis em redes sociais profissionais

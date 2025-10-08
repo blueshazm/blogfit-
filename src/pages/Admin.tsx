@@ -16,6 +16,11 @@ const AdvancedEditor = lazy(() => import("@/components/AdvancedEditor"));
 const MediaLibrary = lazy(() => import("@/components/MediaLibrary"));
 const CategoryManager = lazy(() => import("@/components/CategoryManager"));
 const BackupManager = lazy(() => import("@/components/BackupManager"));
+const NewsletterMetrics = lazy(() => import("@/components/NewsletterSystem").then(module => ({ default: module.NewsletterMetrics })));
+const PWAManager = lazy(() => import("@/components/PWAManager"));
+const KPIDashboard = lazy(() => import("@/components/KPIDashboard"));
+const AIMonitoringDashboard = lazy(() => import("@/components/AIMonitoringDashboard"));
+const ContentManagementSystem = lazy(() => import("@/components/ContentManagementSystem"));
 
 // Loading component for Suspense
 const ComponentLoader = () => (
@@ -147,7 +152,7 @@ const Admin = () => {
           </div>
 
           <Tabs defaultValue="posts" className="w-full">
-            <TabsList className="grid w-full grid-cols-5">
+            <TabsList className="grid w-full grid-cols-4 lg:grid-cols-9">
               <TabsTrigger value="posts" className="flex items-center gap-2">
                 <Plus className="w-4 h-4" />
                 Posts
@@ -167,6 +172,22 @@ const Admin = () => {
               <TabsTrigger value="editor" className="flex items-center gap-2">
                 <Settings className="w-4 h-4" />
                 Editor
+              </TabsTrigger>
+              <TabsTrigger value="newsletter" className="flex items-center gap-2">
+                <span className="text-xs">📧</span>
+                Newsletter
+              </TabsTrigger>
+              <TabsTrigger value="pwa" className="flex items-center gap-2">
+                <span className="text-xs">📱</span>
+                PWA
+              </TabsTrigger>
+              <TabsTrigger value="analytics" className="flex items-center gap-2">
+                <span className="text-xs">📊</span>
+                Analytics
+              </TabsTrigger>
+              <TabsTrigger value="cms" className="flex items-center gap-2">
+                <span className="text-xs">🗂️</span>
+                CMS
               </TabsTrigger>
             </TabsList>
 
@@ -314,6 +335,72 @@ const Admin = () => {
                     onChange={(content) => handleInputChange('content', content)}
                     placeholder="Digite o conteúdo do seu post aqui..."
                   />
+                </Suspense>
+              </div>
+            </TabsContent>
+
+            <TabsContent value="newsletter" className="mt-6">
+              <div className="space-y-6">
+                <h3 className="text-xl font-bold flex items-center gap-2">
+                  <span className="text-xl">📧</span>
+                  Sistema de Newsletter
+                </h3>
+                <p className="text-muted-foreground">
+                  Gerencie suas inscrições de newsletter, métricas de abertura e engajamento dos usuários.
+                </p>
+                <Suspense fallback={<ComponentLoader />}>
+                  <NewsletterMetrics />
+                </Suspense>
+              </div>
+            </TabsContent>
+
+            <TabsContent value="pwa" className="mt-6">
+              <div className="space-y-6">
+                <h3 className="text-xl font-bold flex items-center gap-2">
+                  <span className="text-xl">📱</span>
+                  Progressive Web App
+                </h3>
+                <p className="text-muted-foreground">
+                  Configure o PuroFit como aplicativo móvel com cache offline e notificações push.
+                </p>
+                <Suspense fallback={<ComponentLoader />}>
+                  <PWAManager />
+                </Suspense>
+              </div>
+            </TabsContent>
+
+            <TabsContent value="analytics" className="mt-6">
+              <div className="space-y-6">
+                <h3 className="text-xl font-bold flex items-center gap-2">
+                  <span className="text-xl">📊</span>
+                  Analytics & Dashboards
+                </h3>
+                <p className="text-muted-foreground mb-6">
+                  Monitore o desempenho do seu blog, métricas de SEO e otimização para IA.
+                </p>
+                
+                <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
+                  <div className="space-y-4">
+                    <h4 className="text-lg font-semibold">KPIs & Performance</h4>
+                    <Suspense fallback={<ComponentLoader />}>
+                      <KPIDashboard />
+                    </Suspense>
+                  </div>
+                  
+                  <div className="space-y-4">
+                    <h4 className="text-lg font-semibold">Monitoramento de IA</h4>
+                    <Suspense fallback={<ComponentLoader />}>
+                      <AIMonitoringDashboard />
+                    </Suspense>
+                  </div>
+                </div>
+              </div>
+            </TabsContent>
+
+            <TabsContent value="cms" className="mt-6">
+              <div className="space-y-6">
+                <Suspense fallback={<ComponentLoader />}>
+                  <ContentManagementSystem />
                 </Suspense>
               </div>
             </TabsContent>

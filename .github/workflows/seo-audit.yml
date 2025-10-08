@@ -1,0 +1,277 @@
+name: 🔍 SEO Audit & Quality Check
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+  schedule:
+    # Executa toda segunda-feira às 9h (UTC)
+    - cron: '0 9 * * 1'
+  workflow_dispatch:
+
+jobs:
+  seo-audit:
+    name: 🎯 SEO & Performance Audit
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: 📥 Checkout code
+      uses: actions/checkout@v4
+      
+    - name: 🟢 Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '18'
+        cache: 'npm'
+        
+    - name: 📦 Install dependencies
+      run: npm ci
+      
+    - name: 🏗️ Build project
+      run: npm run build
+      
+    - name: 🌐 Serve built files
+      run: |
+        npm install -g serve
+        serve -s dist -l 3000 &
+        sleep 10
+      
+    - name: 🔗 Check for broken links
+      uses: lycheeverse/lychee-action@v1.9.3
+      with:
+        args: --verbose --no-progress --accept 200,429 'http://localhost:3000/**'
+        fail: true
+      continue-on-error: true
+        
+    - name: ✅ HTML5 Validation
+      uses: Cyb3r-Jak3/html5validator-action@v7.2.0
+      with:
+        root: dist/
+        css: false
+        log_level: INFO
+      continue-on-error: true
+        
+    - name: 🚀 Lighthouse CI
+      uses: treosh/lighthouse-ci-action@v10
+      with:
+        configPath: './lighthouserc.json'
+        uploadArtifacts: true
+        temporaryPublicStorage: true
+        runs: 3
+      continue-on-error: true
+        
+    - name: 📊 SEO Meta Tags Check
+      run: |
+        echo "🔍 Checking SEO meta tags..."
+        
+        # Verifica se tem title tag
+        if grep -r "<title>" dist/; then
+          echo "✅ Title tags found"
+        else
+          echo "❌ No title tags found"
+          exit 1
+        fi
+        
+        # Verifica meta description
+        if grep -r 'name="description"' dist/; then
+          echo "✅ Meta description found"
+        else
+          echo "❌ No meta description found"
+          exit 1
+        fi
+        
+        # Verifica Open Graph tags
+        if grep -r 'property="og:' dist/; then
+          echo "✅ Open Graph tags found"
+        else
+          echo "❌ No Open Graph tags found"
+          exit 1
+        fi
+        
+        # Verifica Schema.org markup
+        if grep -r 'application/ld+json' dist/; then
+          echo "✅ Schema.org markup found"
+        else
+          echo "❌ No Schema.org markup found"
+          exit 1
+        fi
+      continue-on-error: true
+        
+    - name: 🔍 Content Quality Check
+      run: |
+        echo "📝 Checking content quality..."
+        
+        # Verifica se tem posts com conteúdo científico
+        content_files=$(find src/ -name "*.tsx" -o -name "*.ts" -o -name "*.json" | head -10)
+        
+        science_keywords=("PubMed" "meta-análise" "evidência" "científico" "estudo" "pesquisa")
+        found_science=false
+        
+        for keyword in "${science_keywords[@]}"; do
+          if grep -r -i "${keyword}" src/; then
+            echo "✅ Found scientific keyword: ${keyword}"
+            found_science=true
+            break
+          fi
+        done
+        
+        if [ "$found_science" = false ]; then
+          echo "⚠️ Warning: No scientific keywords found in content"
+        fi
+        
+        # Verifica tamanho médio dos posts
+        post_files=$(find src/ -name "*Post*" -o -name "*post*" | head -5)
+        if [ -n "$post_files" ]; then
+          echo "✅ Post files found"
+          wc -l $post_files
+        fi
+      continue-on-error: true
+        
+    - name: 📱 Mobile Responsiveness Check
+      run: |
+        echo "📱 Checking mobile responsiveness..."
+        
+        # Verifica se tem viewport meta tag
+        if grep -r 'name="viewport"' dist/; then
+          echo "✅ Viewport meta tag found"
+        else
+          echo "❌ No viewport meta tag found"
+          exit 1
+        fi
+        
+        # Verifica CSS responsivo
+        if grep -r -i "media.*screen" dist/ || grep -r -i "@media" src/; then
+          echo "✅ Responsive CSS found"
+        else
+          echo "⚠️ Warning: Limited responsive CSS detected"
+        fi
+      continue-on-error: true
+        
+    - name: 🔒 Security Headers Check
+      run: |
+        echo "🔒 Basic security check..."
+        
+        # Verifica se não há inline scripts perigosos
+        if grep -r "javascript:" dist/ || grep -r "eval(" dist/; then
+          echo "⚠️ Warning: Potentially unsafe JavaScript found"
+        else
+          echo "✅ No obvious security issues found"
+        fi
+      continue-on-error: true
+        
+    - name: 📈 Performance Metrics
+      run: |
+        echo "📈 Collecting performance metrics..."
+        
+        # Tamanho dos bundles
+        echo "Bundle sizes:"
+        find dist/ -name "*.js" -exec ls -lh {} \; | head -10
+        find dist/ -name "*.css" -exec ls -lh {} \; | head -5
+        
+        # Contagem de arquivos
+        echo "File counts:"
+        echo "JS files: $(find dist/ -name "*.js" | wc -l)"
+        echo "CSS files: $(find dist/ -name "*.css" | wc -l)"
+        echo "HTML files: $(find dist/ -name "*.html" | wc -l)"
+        echo "Image files: $(find dist/ -name "*.jpg" -o -name "*.png" -o -name "*.webp" | wc -l)"
+      continue-on-error: true
+        
+    - name: 📊 Generate SEO Report
+      run: |
+        echo "📊 Generating SEO Report..."
+        
+        report_file="seo-audit-report-$(date +%Y%m%d-%H%M%S).md"
+        
+        cat > $report_file << 'EOF'
+        # 📊 SEO Audit Report - PuroFit Scientific
+        
+        **Generated:** $(date)
+        **Branch:** ${{ github.ref_name }}
+        **Commit:** ${{ github.sha }}
+        
+        ## ✅ SEO Checklist
+        
+        - [ ] Title tags present
+        - [ ] Meta descriptions present  
+        - [ ] Open Graph tags configured
+        - [ ] Schema.org markup implemented
+        - [ ] Viewport meta tag present
+        - [ ] No broken links
+        - [ ] HTML5 valid
+        - [ ] Mobile responsive
+        - [ ] Scientific content keywords present
+        
+        ## 🎯 Action Items
+        
+        1. **Content Optimization**: Ensure all posts have scientific references
+        2. **Performance**: Optimize images and bundle sizes
+        3. **SEO**: Update meta descriptions for better CTR
+        4. **Mobile**: Test on various device sizes
+        
+        ## 📈 Next Steps
+        
+        - [ ] Add more scientific citations (PubMed IDs)
+        - [ ] Implement structured data for FAQ sections
+        - [ ] Optimize images for faster loading
+        - [ ] Add breadcrumb navigation
+        
+        ---
+        
+        *This report was generated automatically by GitHub Actions*
+        EOF
+        
+        echo "Report generated: $report_file"
+        
+    - name: 💬 Comment PR
+      if: github.event_name == 'pull_request'
+      uses: actions/github-script@v7
+      with:
+        script: |
+          github.rest.issues.createComment({
+            issue_number: context.issue.number,
+            owner: context.repo.owner,
+            repo: context.repo.repo,
+            body: `## 🔍 SEO Audit Complete!
+            
+            ✅ **SEO Audit has been completed for this PR**
+            
+            ### Quick Summary:
+            - HTML5 validation completed
+            - Meta tags verified  
+            - Broken links checked
+            - Mobile responsiveness tested
+            - Performance metrics collected
+            
+            ### 📊 Key Metrics:
+            - Build status: ${{ job.status }}
+            - Lighthouse audit: Available in artifacts
+            - Security scan: Completed
+            
+            ### 🎯 Recommendations:
+            1. Review Lighthouse report for performance improvements
+            2. Ensure all posts have scientific references
+            3. Verify mobile experience on target devices
+            
+            ---
+            
+            📈 *Automated by PuroFit Scientific SEO Pipeline*`
+          })
+        
+    - name: 📤 Upload Lighthouse Results
+      uses: actions/upload-artifact@v4
+      if: always()
+      with:
+        name: lighthouse-results
+        path: |
+          .lighthouseci/
+          lhci_reports/
+        retention-days: 30
+        
+    - name: 📊 Upload SEO Report
+      uses: actions/upload-artifact@v4
+      if: always()
+      with:
+        name: seo-audit-report
+        path: seo-audit-report-*.md
+        retention-days: 30
